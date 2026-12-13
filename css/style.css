@@ -1,0 +1,1540 @@
+/* =========================================================
+   RESET E BASE
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#barra-atividades-professor{
+  display: grid;
+  grid-template-columns: repeat(3, 5vw);
+}
+
+#botao-editar-curriculo{
+  margin-left: 90%;
+  background: #4d7ef3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 4vw;
+  height: 3vw;
+  border-radius: 1vw;
+}
+
+.lista-nao-ordenada-curriculo-professor{
+  margin-left: 2vw;
+  gap: 1vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-mensagem{
+  width: 33vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1vw
+}
+
+/*quadrado com cor aleatório para foto de currículo
+Será removido mais para a frente do projeto para ser adicionada a foto real.*/
+
+.container-header-curriculo{
+  width: 100%;
+  height: 11vw;
+  background: orange;
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  gap: 2.5vw;
+  padding: 1vw;
+  border-radius: 1.5vw;
+}
+
+.imagem-curriculo{
+  width: 9vw;
+  height: 9vw;
+  background: gray;
+  border-radius: 1.5vw;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #d3d3d3;
+  color: #1a1d29;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* =========================================================
+   MOBILE FIRST
+   O layout foi aproximado ao mockup, com múltiplos cards de
+   celular em fundo cinza e uma aparência mais "projeto de UI".
+   ========================================================= */
+.app-shell {
+  width: 100%;
+  max-width: 420px;
+  background: #f3f3f3;
+  border-radius: 10px;
+  box-shadow: none;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.04);
+  margin: 2px;
+}
+
+.content {
+  padding: 0;
+}
+
+#app-content {
+  display: block;
+}
+
+/* Painel de marca: escondido no celular, aparece só no desktop */
+.brand-panel {
+  display: none;
+}
+
+/* Animação de entrada de cada tela injetada pelo router */
+.screen {
+  animation: fade-in 0.25s ease;
+  background: #eceae8;
+  border-radius: 10px;
+  min-height: 620px;
+  padding: 14px 18px 18px;
+  box-shadow: none;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.clock {
+  font-size: 14px;
+  font-weight: 700;
+  color: #17181d;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Tipografia ---------- */
+.title-lg {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: #111318;
+}
+.title-md {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #111318;
+}
+.subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+.muted {
+  font-size: 13px;
+  color: #9ca3af;
+}
+.center {
+  text-align: center;
+}
+
+/* ---------- Cabeçalho de tela (título + voltar) ---------- */
+.screen-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  min-height: 48px;
+}
+.link-back {
+  background: none;
+  margin-top: 0;
+  font-size: 13px;
+  color: #1d1d1d;
+  transition: color 0.15s;
+  font-weight: 700;
+}
+.link-back:hover {
+  color: #1a1d29;
+}
+
+/* Link em forma de botão, usado dentro de textos */
+.link-inline {
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: underline;
+  padding: 0;
+}
+.link-inline.danger {
+  color: #ef4444;
+}
+
+/* ---------- Botões ---------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.btn {
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  transition: background 0.15s, transform 0.05s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: none;
+  min-height: 48px;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-blue  { background: #4d7ef3; }
+.btn-blue:hover  { background: #3d6ee1; }
+.btn-green { background: #0a8b6d; }
+.btn-green:hover { background: #0a7a60; }
+
+.btn-inline {
+  width: auto;
+  align-self: center;
+}
+.role-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  height: 46px;
+  border-radius: 10px;
+  padding: 0 16px;
+}
+
+/* ---------- Campos de formulário ---------- */
+.input {
+  width: 100%;
+  background: #e3e3e3;
+  border: 1px solid #d8d8d8;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #1a1d29;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  min-height: 42px;
+}
+.input::placeholder {
+  color: #7d7d7d;
+}
+.input:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  background: #f2f2f2;
+}
+
+/* Seta customizada dos <select> (a nativa varia entre navegadores) */
+.select-wrap select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239ca3af' stroke-width='2'><path d='M4 6l4 4 4-4'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* Caixa destacada da tela de login */
+.login-box {
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* "manter conectado" */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  cursor: pointer;
+}
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* ---------- Mensagens ---------- */
+.error {
+  font-size: 13px;
+  color: #ef4444;
+}
+
+.hint {
+  font-size: 13px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(255,255,255,0.2);
+}
+.hint-success {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.hint-info {
+  background: #eff6ff;
+  color: #1e40af;
+}
+.hint-warn {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+/* Nota sobre os dados guardados no navegador */
+.storage-note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* ---------- Tela de boas-vindas ---------- */
+.welcome-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 26px;
+  margin: 12px auto 18px;
+  padding-top: 10px;
+}
+.bubble {
+  width: 110px;
+  height: 92px;
+  border-radius: 50px 50px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  position: relative;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 18px;
+  background: inherit;
+  border-radius: 0 0 20px 20px;
+}
+.bubble-blue  { background: #d9ebff; }
+.bubble-green { background: #cfe8df; height: 104px; }
+
+/* ---------- Painel do usuário logado ---------- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.data-card {
+  background: #f9fafb;
+  border: 1px solid #f1f2f4;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.data-label {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.data-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1d29;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+/* =========================================================
+   TABLET — a partir de 640px
+   O card fica um pouco mais largo e os dados do painel
+   passam a ser exibidos em duas colunas.
+   ========================================================= */
+@media (min-width: 640px) {
+  .app-shell {
+    max-width: 480px;
+  }
+  .content {
+    padding: 32px;
+  }
+  .data-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =========================================================
+   DESKTOP / MONITOR — a partir de 1024px
+   Agora há espaço para o painel de marca ao lado do
+   conteúdo: o layout vira duas colunas.
+   ========================================================= */
+@media (min-width: 1024px) {
+  .app-shell {
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .brand-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    background: linear-gradient(135deg, #2563eb, #065f46);
+    color: #ffffff;
+  }
+
+  /* Círculos decorativos do fundo */
+  .brand-blob {
+    position: absolute;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .blob-1 { width: 160px; height: 160px; top: -40px; right: -40px; }
+  .blob-2 { width: 130px; height: 130px; bottom: 70px; left: -40px; }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-name {
+    font-family: "Manrope", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .brand-tagline {
+    margin-top: 12px;
+    max-width: 220px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .brand-footer {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Indicador de progresso */
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .step-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+  }
+  .step-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color 0.2s;
+  }
+  /* A classe .done é adicionada pelo app.js na etapa atual e nas anteriores */
+  .step.done .step-dot {
+    background: #ffffff;
+    color: #1d4ed8;
+  }
+  .step.done .step-label {
+    color: #ffffff;
+  }
+
+  .content {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   ÁREA DO ESTUDANTE
+   ---------------------------------------------------------
+   Estilos das telas novas (área do estudante, sala do aluno,
+   página pessoal, boletim, anotações, grupos, calendário e
+   chats). Todas seguem o mesmo esqueleto:
+
+     .screen-app  → tela sem padding, para a barra verde
+                    poder ocupar a largura inteira
+     .app-bar     → barra verde com o título e o ☰
+     .back-row    → linha do "← voltar"
+     .card-body   → cartão branco com o conteúdo
+   ========================================================= */
+.screen-app {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #0a7d4f;
+  color: #ffffff;
+  padding: 12px 16px;
+}
+.app-bar-title {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.app-bar-menu {
+  background: none;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+.btn-voltar {
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d1d1d;
+}
+/* Botãozinho "+" redondo da tela de grupos */
+.btn-mais {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #4d7ef3;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cartão branco onde fica o conteúdo da tela */
+.card-body {
+  background: #ffffff;
+  border-radius: 10px;
+  margin: 0 12px 12px;
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* Quando a tela não tem "voltar", o cartão precisa do
+   espaço de cima */
+.screen-app > .app-bar + .card-body,
+.screen-app > .hero-illustration + .card-body {
+  margin-top: 12px;
+}
+
+/* ---------- Ilustração da área do estudante ---------- */
+.hero-illustration {
+  position: relative;
+  margin: 12px 12px 0;
+  height: 96px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffe0a3, #ffc2c9 60%, #ffd6e0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-student { font-size: 46px; }
+.hero-emoji {
+  position: absolute;
+  font-size: 17px;
+}
+.hero-emoji-1 { top: 10px;  left: 16px; }
+.hero-emoji-2 { top: 8px;   left: 52%; }
+.hero-emoji-3 { top: 14px;  right: 22px; }
+.hero-emoji-4 { bottom: 10px; left: 26px; }
+.hero-emoji-5 { bottom: 8px;  right: 26px; }
+.hero-emoji-6 { bottom: 34px; right: 12px; }
+
+/* ---------- Botões de navegação (com a setinha) ---------- */
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: filter 0.15s, transform 0.05s;
+}
+.nav-btn:hover { filter: brightness(0.94); }
+.nav-btn:active { transform: scale(0.99); }
+.nav-blue  { background: #4d7ef3; }
+.nav-green { background: #0a7d4f; }
+.nav-yellow { background: #FF9500; }
+.nav-label { flex: 1; text-align: left; }
+.nav-arrow { opacity: 0.85; font-size: 14px; }
+
+/* Aviso das telas que ainda não existem */
+.em-breve {
+  margin-top: 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  text-align: center;
+}
+
+.lista-vazia {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 24px;
+}
+
+/* Casinha no rodapé do cartão */
+.home-bar {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+}
+.home-btn {
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #4b5563;
+}
+.home-btn:hover { color: #111318; }
+
+/* ---------- Atividades ---------- */
+.activity-group {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+.activity-group summary {
+  list-style: none;
+}
+.activity-group summary::-webkit-details-marker {
+  display: none;
+}
+.activity-group .activity-content {
+  background: #f9fafb;
+  padding: 12px;
+  border-top: 1px solid #eef2f7;
+}
+.activity-item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 10px;
+  margin-bottom: 10px;
+}
+.activity-item:last-child {
+  margin-bottom: 0;
+}
+.activity-item h3 {
+  font-size: 13px;
+  color: #111318;
+  margin-bottom: 8px;
+}
+.activity-item p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.activity-item p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Anotações e informações ---------- */
+.text-area {
+  width: 100%;
+  flex: 1;
+  min-height: 260px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a1d29;
+  background: #ffffff;
+  outline: none;
+  resize: vertical;
+}
+.text-area::placeholder { color: #b8bcc4; }
+.text-area:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+.salvo-aviso {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: right;
+}
+
+/* ---------- Boletim ---------- */
+.boletim-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111318;
+  margin-bottom: 10px;
+}
+.table-wrap { overflow-x: auto; }
+.boletim-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.boletim-table th,
+.boletim-table td {
+  border: 1px solid #e5e7eb;
+  padding: 6px 8px;
+  text-align: center;
+}
+.boletim-table th {
+  background: #f3f4f6;
+  font-weight: 700;
+  color: #374151;
+}
+.boletim-table td:first-child,
+.boletim-table th:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+.boletim-legenda {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* ---------- Calendário ---------- */
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.month-btn {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 4px;
+  font-size: 12px;
+  color: #1a1d29;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.month-btn:hover { border-color: #4d7ef3; }
+.month-btn.ativo {
+  border-color: #0a7d4f;
+  box-shadow: 0 0 0 2px rgba(10, 125, 79, 0.15);
+}
+
+/* ---------- Chats ---------- */
+.chat-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 14px 8px;
+}
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.chat-row.eu { flex-direction: row-reverse; }
+.chat-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.chat-bubble {
+  max-width: 72%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #ffffff;
+  word-break: break-word;
+}
+.chat-azul  { background: #4d7ef3; }
+.chat-verde { background: #0a7d4f; }
+
+.chat-compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 12px;
+  padding: 6px 6px 6px 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+}
+.chat-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: #1a1d29;
+}
+.chat-input::placeholder { color: #9ca3af; }
+.chat-send {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #4d7ef3;
+  color: #ffffff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Botão de entrada na área do estudante, no painel */
+.btn-area-estudante {
+  margin-top: 18px;
+  width: 100%;
+}
+
+
+/* professor */
+
+.app-bar-professor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #4A7FF3;
+  color: #ffffff;
+  padding: 12px 16px;
+}
+
+.app-bar-gestao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FF9500;
+  color: #ffffff;
+  padding: 12px 16px;
+}
+
+.barra-horario{
+  background: #D9D9D9;
+  width: 90%;
+  margin: auto;
+  padding: 0.7vw;
+  border-radius: 0.7vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================================
+   COMUNICADOS, CHAT COM NOMES, ELEIÇÃO E GESTÃO DE TURMAS
+   ========================================================= */
+
+/* Etiqueta com a turma/escola, no canto da linha do "voltar" */
+.turma-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4b5563;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 3px 10px;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.turma-tag:empty { display: none; }
+
+/* ---------- Chat: nome em cima da bolha ---------- */
+.chat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 78%;
+}
+.chat-row.eu .chat-col { align-items: flex-end; }
+.chat-nome {
+  font-size: 10px;
+  color: #6b7280;
+  padding: 0 4px;
+}
+.chat-col .chat-bubble { max-width: 100%; }
+.chat-list .lista-vazia { margin: auto; }
+.chat-send:disabled,
+.chat-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Comunicados ---------- */
+.com-lista {
+  flex: 1;
+  min-height: 220px;
+  max-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 12px 10px;
+}
+.com-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  position: relative;
+}
+.com-topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.com-autor { font-size: 13px; font-weight: 700; }
+.com-papel {
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: #ffffff;
+}
+.com-papel-gestao { background: #FF9500; }
+.com-papel-professor { background: #4d7ef3; }
+.com-papel-representante { background: #0a7d4f; }
+.com-meta {
+  font-size: 10px;
+  color: #9ca3af;
+  margin: 2px 0 6px;
+}
+.com-msg {
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.com-apagar {
+  background: none;
+  color: #b91c1c;
+  font-size: 11px;
+  margin-top: 6px;
+  padding: 0;
+}
+.com-apagar:hover { text-decoration: underline; }
+
+.com-anexos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.com-anexo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: #eef2ff;
+  color: #1d4ed8;
+  border-radius: 8px;
+  padding: 5px 8px;
+  text-decoration: none;
+  max-width: 100%;
+}
+.com-anexo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+.com-anexo small { color: #6b7280; }
+.com-anexo-img img {
+  display: block;
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 8px;
+}
+/* anexos dentro da bolha azul do chat de superiores */
+.chat-bubble .com-anexo { background: rgba(255, 255, 255, 0.92); }
+
+/* Caixa de publicar */
+.com-compose {
+  margin: 0 12px 12px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.com-compose[hidden] { display: none; }
+.com-destino { padding: 8px 12px; min-height: 36px; font-size: 12px; }
+.com-texto {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+  background: #fafafa;
+}
+.com-texto:focus { border-color: #4d7ef3; }
+.com-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.com-acoes .btn { min-height: 36px; padding: 8px 18px; font-size: 13px; width: auto; }
+.com-anexar {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.com-anexar:hover { background: #e5e7eb; }
+.com-anexos-sel { display: flex; flex-wrap: wrap; gap: 6px; }
+.com-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 3px 4px 3px 10px;
+}
+.com-chip small { color: #9ca3af; }
+.com-chip button {
+  background: #d1d5db;
+  border-radius: 999px;
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+  line-height: 1;
+}
+.com-somente-leitura {
+  margin: 0 12px 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 12px;
+  text-align: center;
+}
+.com-somente-leitura[hidden] { display: none; }
+.com-aviso-ok {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 12px;
+}
+.com-aviso-ok[hidden] { display: none; }
+
+/* ---------- Eleição de representante ---------- */
+.ele-body { gap: 10px; overflow-y: auto; max-height: 560px; }
+.fase {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 8px 0 4px;
+}
+.fase-inscricao { background: #eff6ff; color: #2563eb; }
+.fase-votacao { background: #fff7ed; color: #c2410c; }
+.fase-encerrada { background: #ecfdf5; color: #047857; }
+
+.ele-chapas { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.ele-chapa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fafafa;
+}
+.ele-chapa strong { display: block; font-size: 13px; }
+.ele-chapa small { font-size: 11px; color: #6b7280; }
+.ele-chapa.ganhou { border-color: #0a7d4f; background: #ecfdf5; }
+.ele-placar { font-size: 12px; font-weight: 700; color: #374151; }
+.ele-seu-voto { font-size: 12px; font-weight: 700; color: #0a7d4f; }
+.ele-btn {
+  background: #0a7d4f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+.ele-btn:hover { filter: brightness(0.92); }
+.ele-btn-sec { background: #e5e7eb; color: #374151; }
+.ele-btn-largo { width: 100%; }
+
+.ele-vencedor {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.ele-vencedor strong { display: block; font-size: 16px; margin: 2px 0; }
+.ele-vencedor p { font-size: 12px; color: #065f46; }
+.ele-vencedor .ele-voce { margin-top: 6px; font-weight: 700; }
+
+.ele-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #d1d5db;
+}
+.ele-form-titulo { font-size: 13px; font-weight: 700; }
+.ele-form .btn { width: auto; align-self: center; }
+.ele-rodape { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+.ele-acoes { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.ele-acoes .btn { min-height: 40px; font-size: 13px; }
+
+/* ---------- Gestão: alunos e turmas ---------- */
+.at-aluno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+.at-info strong { display: block; font-size: 13px; }
+.at-info small { font-size: 11px; color: #6b7280; }
+.at-select { width: 46%; flex-shrink: 0; }
+.at-select select.input { padding: 8px 12px; min-height: 36px; font-size: 12px; }
+
+/* ---------- Novos comunicados e prazo da votação ---------- */
+.badge-novo {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #ef4444;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+.com-card-novo { border-color: #fca5a5; box-shadow: 0 0 0 2px #fee2e2; }
+.com-papel-vice { background: #7c3aed; }
+
+/* bolinha de contagem no botão do menu */
+.nav-btn { position: relative; }
+.badge-contagem {
+  position: absolute;
+  top: 6px;
+  right: 34px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ele-prazo-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+.ele-prazo-label input.input { padding: 8px 12px; min-height: 38px; font-size: 13px; }
+
+/* =========================================================
+   ESCOLAS: boas-vindas, credenciais, painel, turmas e pessoas
+   ========================================================= */
+
+/* o atributo hidden sempre vence o display das classes */
+[hidden] { display: none !important; }
+
+.welcome-escola { margin-top: 18px; }
+.welcome-escola-botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.btn-ghost {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.btn-ghost:hover { background: #f3f4f6; }
+
+.cred-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0;
+}
+.cred-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cred-linha code {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 6px 10px;
+  user-select: all;
+}
+
+.et-nivel {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin: 12px 0 2px;
+}
+.et-padrao { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.at-quebra { flex-wrap: wrap; }
+.at-quebra .at-select { width: 100%; order: 3; }
+.st {
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 4px;
+}
+.st-ok { background: #d1fae5; color: #065f46; }
+.st-pend { background: #fef3c7; color: #92400e; }
+
+.pp-bloco {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fafafa;
+}
+.pp-bloco summary {
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pp-bloco .ele-form { border-top: 0; margin-top: 4px; padding-top: 4px; }
+.pp-bloco .btn-inline { align-self: center; }
+
+/* =========================================================
+   HORÁRIO ESCOLAR
+   ========================================================= */
+
+/* dias da semana (abas) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.chip {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.chip-ativo { background: #4d7ef3; border-color: #4d7ef3; color: #ffffff; }
+.hv-intervalo { background: #f3f4f6; color: #6b7280; }
+.hv-livre { background: #fafafa; color: #9ca3af; border: 1px dashed #d1d5db; }
+
+/* caixas de seleção (dias, matérias) */
+.pd-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.pd-check input { accent-color: #4d7ef3; }
+
+/* disponibilidade do professor */
+.pd-dia {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.pd-dia-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.pd-dia-topo strong { font-size: 13px; text-transform: capitalize; }
+
+/* aulas do dia da turma */
+.tg-aula {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.tg-aula .input { padding: 6px 8px; min-height: 36px; font-size: 13px; flex: 1; min-width: 0; }
+.tg-aula .ele-btn { padding: 6px 10px; }
+.tg-n { font-size: 11px; font-weight: 700; color: #6b7280; width: 58px; flex-shrink: 0; }
+.tg-intervalo .input { background: #f3f4f6; }
+.tg-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tg-botoes[hidden] { display: none; }
+.tg-linha { display: flex; gap: 8px; }
+.tg-linha .ele-prazo-label { flex: 1; min-width: 0; }
+.tg-excesso { color: #b91c1c; font-weight: 700; }
+
+/* gestão: avisos e tabela do horário */
+.hg-lista { margin: 6px 0 0 18px; font-size: 12px; line-height: 1.45; }
+.hg-lista li { margin-bottom: 3px; }
+.hg-tabela-wrap { overflow-x: auto; }
+.hg-tabela { border-collapse: collapse; width: 100%; font-size: 11px; }
+.hg-tabela th, .hg-tabela td {
+  border: 1px solid #e5e7eb;
+  padding: 5px 6px;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 62px;
+}
+.hg-tabela thead th { background: #f3f4f6; text-transform: uppercase; }
+.hg-tabela tbody th { background: #fafafa; font-weight: 700; white-space: nowrap; }
+.hg-tabela small { color: #6b7280; }
+.hg-intervalo { background: #f3f4f6; color: #9ca3af; font-style: italic; }
+.hg-vazio { color: #d1d5db; }
+
+/* =========================================================
+   PÁGINA DE TESTE (teste.html)
+   ========================================================= */
+.faixa-teste {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 8px;
+}
+.teste-scroll { max-height: 640px; overflow-y: auto; padding-right: 4px; }
+.teste-conta { margin-bottom: 6px; }
+.teste-conta small { font-weight: 500; opacity: 0.85; }
+.teste-alunos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.teste-aluno { text-align: left; }
+
+/* =========================================================
+   NOTAS, BOLETIM E REFORÇO (vídeos)
+   ========================================================= */
+.st-no { background: #fee2e2; color: #991b1b; }
+.st-vazio { background: #f3f4f6; color: #6b7280; }
+.nota-baixa { color: #b91c1c; font-weight: 700; }
+.meta-ruim { color: #b91c1c; }
+
+.en-opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.en-media { max-width: 120px; text-align: center; font-size: 18px; font-weight: 700; }
+
+/* lançar notas */
+.pn-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+.pn-nome { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-nota { width: 62px; flex-shrink: 0; text-align: center; padding: 6px 4px; min-height: 36px; font-size: 14px; font-weight: 700; }
+.pn-invalida { border-color: #ef4444; background: #fef2f2; }
+.pn-media { width: 84px; text-align: center; flex-shrink: 0; margin: 0; }
+
+/* vídeos de reforço */
+.rf-secao { margin-bottom: 14px; }
+.rf-materia {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 6px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #4d7ef3;
+}
+.rf-materia small { font-weight: 500; color: #6b7280; font-size: 11px; margin-left: 4px; }
+.rf-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.rf-card-wrap { display: flex; flex-direction: column; gap: 6px; }
+.rf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+}
+.rf-card:hover { border-color: #4d7ef3; }
+.rf-capa { position: relative; display: block; aspect-ratio: 16 / 9; background: #111827; }
+.rf-capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rf-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rf-capa-vazia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #e5e7eb;
+  color: #6b7280;
+  font-size: 11px;
+}
+.rf-titulo { font-size: 12px; font-weight: 700; line-height: 1.3; padding: 0 8px; }
+.rf-meta { font-size: 10px; color: #6b7280; padding: 0 8px 8px; }
+.pv-previa { max-width: 240px; border-radius: 10px; overflow: hidden; background: #111827; }
+.pv-previa img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ajustes finos */
+.boletim-table .st { white-space: nowrap; }
+.rf-capa-vazia { align-items: flex-end; padding-bottom: 8px; }
+
+/* gestão: passos do horário automático */
+.hg-bloco { margin-top: 8px; font-size: 13px; }
+.hg-bloco p { margin-bottom: 6px; line-height: 1.4; }
+.pp-bloco summary .st { margin-left: 6px; vertical-align: middle; }
